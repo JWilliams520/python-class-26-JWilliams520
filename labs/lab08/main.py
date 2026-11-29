@@ -42,7 +42,7 @@ while choice == "y":
     print("shipping_cost:")
 
     # add the spec format value 
-    spec = "10",
+    spec = "10,"
     spec_currency = ">10"
     spec_litearl = 20
 
@@ -58,7 +58,7 @@ while choice == "y":
     print(f"{'Subtotal:':{spec_litearl}}{subtotal:{spec}}")
     print(f"{'Shipping cost:':{spec_litearl}}{shipping_cost:{spec}}")
     print(f"{'Sales tax:':{spec_litearl}}{sales_tax:{spec}}")
-    print(f"{'Invoice total:':{spec_currency}}{invoice_total:{spec_currency}}")
+    print(f"{'Invoice total:':{spec_litearl}}{invoice_total:{spec_currency}}")
     print()
 
     choice = input("Continue? (y/n): ")    
