@@ -1,2 +1,4 @@
-# Starting file for PROJECT 1
-# Include your course number, student first and last name, and date in the comment header
+print("CS 31 Python Programing") 
+print("Jaylynn Williams")
+
+print("Welcome to Williams Reality Where we help you find your dream home")
