@@ -12,6 +12,7 @@ def list(movie_list):
 
 def find_by_year(movie_list):
     year = int(input("Year: "))
+    found_match = False # set a flag for matches
     for movie in  movie_list:
         if movie[1] == year:
             print(f"{movie[0]} was released in year {year}.")
@@ -23,8 +24,8 @@ def find_by_year(movie_list):
 
 def add(movie_list):
     name = input("Name: ")
-    year = input("Year: ")
-    price = input("Price:")
+    year = int(input("Year: "))
+    price = float(input("Price:"))
     movie = [name, year, price]
     movie_list.append(movie)
     print(f"{movie[0]} was added.\n")
