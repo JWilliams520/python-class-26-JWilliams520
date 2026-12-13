@@ -11,6 +11,7 @@ if home_buy.lower() == "y":
     print("Great! Let's find your dream home.")
 else:
     print("Okay, then stay where you are I guess... Have the day you deserve")
+    quit()
 
 print("*" * 20)
 
@@ -32,4 +33,19 @@ if purchase.lower() == "y":
     print("Jaylynn: Great! Let's get started on finding your dream home.")
     email_address = input("Jaylynn: Please enter your email address so we can send you more information about your dream home: ")
     phone_number = input("Jaylynn: Please enter your phone number so we can contact you about your dream home: ")
+    home_type = input("Jaylynn: What type of home are you looking for? (Prebuilt, Custom, Condo, Penthouse, Land): ")
+    if home_type.lower() == "prebuilt":
+        print("Jaylynn: Great! We have a variety of prebuilt homes to choose from. We will send you more information about our prebuilt homes to your email address.")
+    elif home_type.lower() == "custom":
+        print("Jaylynn: Great! We have a variety of custom homes to choose from. We will send you more information about our custom homes to your email address.")
+    elif home_type.lower() == "condo":
+        print("Jaylynn: Great! We have a variety of condos to choose from. We will send you more information about our condos to your email address.")
+    elif home_type.lower() == "penthouse":
+        print("Jaylynn: Great! We have a variety of penthouses to choose from. We will send you more information about our penthouses to your email address.")
+    elif home_type.lower() == "land":
+        print("Jaylynn: Great! We have a variety of land options to choose from. We will send you more information about our land options to your email address.")  
+
+
+else:
     print("Okay than be that way i guess.You'll come back they always do when you get diappointed in the work of others and you realize that we are the best in the business and we will find your dream home for you.")
+    quit()
