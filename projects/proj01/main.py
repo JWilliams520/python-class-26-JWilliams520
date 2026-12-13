@@ -34,6 +34,8 @@ if purchase.lower() == "y":
     email_address = input("Jaylynn: Please enter your email address so we can send you more information about your dream home: ")
     phone_number = input("Jaylynn: Please enter your phone number so we can contact you about your dream home: ")
     home_type = input("Jaylynn: What type of home are you looking for? (Prebuilt, Custom, Condo, Penthouse, Land): ")
+    funishing = input("Jaylynn: Would you like your home to be furnished or unfurnished? (y/n): ")
+    purchase_amount = input("What is the amount of items you are purchasing? (Please enter a number): ")
     if home_type.lower() == "prebuilt":
         print("Jaylynn: Great! We have a variety of prebuilt homes to choose from. We will send you more information about our prebuilt homes to your email address.")
     elif home_type.lower() == "custom":
