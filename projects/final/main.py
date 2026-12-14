@@ -137,7 +137,7 @@ def find_by_pod():
             print(f"Humans assigned: {count}")
             print(f"Spaces available: {8 - count}")
 # Call function 
-add_human()
+#add_human()
     
 
 
@@ -164,7 +164,7 @@ def admin_pop_report():
     else:
         print("Incorrect Administartor Password.Access Denied.")
 
-admin_pop_report()
+#admin_pop_report()
 
 # Delete Function
 def delete_human():
@@ -194,7 +194,7 @@ def delete_human():
               print("Deletion cancelled.")
         else:
              print("No human Found with that ID number")
-delete_human()
+#delete_human()
 
 
 
@@ -235,7 +235,7 @@ def alien_abduction():
         print("Status: ABDUCTED")
         print("="*60)
 
-alien_abduction()
+# alien_abduction()
 
 # Display All
 def main_menu():
@@ -258,8 +258,8 @@ def main_menu():
 
         if choice == "1":
             add_human()
-       # elif choice == "2":
-        #    display_humans()
+        elif choice == "2":
+            display_humans()
         elif choice == "3":
             find_by_name()
         elif choice == "4":
@@ -275,6 +275,34 @@ def main_menu():
             break
         else: 
             print("Invalid Choice Please enter 1-8.")
+
+def display_humans():
+    print()
+    print("="*100)
+    print("Mars Mission Human Population")
+    print(f"'ID Number':<12}{'First Name':<18}{'Last Name':<18}{'Age':,8}{'Living Pod ':<18}{'Notes':<20}")
+    print("="* 100)
+
+count = 0
+
+with open("Account.csv","r", newline="") as file:
+    csv_reader = csv.reader(file)
+    next(csv_reader,None)
+
+    for info in csv_reader:
+        if len(info) >8:
+            print(f"{info[2]:<12}{info[0]:<18}{info[1]:<18}{info[5]:<18}{info[6]:<18}{info[7]:<20}")
+            count += 1
+print("="*100)
+print(f"Total Humans:{count}")
+
+
+
+
+
+
+
+
 
 main_menu()
 
