@@ -39,7 +39,7 @@ def add_human():
           for row in csv_reader:
                     if len(row) >=8:
                         for pod in pods:
-                            if row[6] == pod or row[6].startswith(pod "-"):
+                            if row[6] == pod or row[6].startswith(pod + "-"):
                                 pod_count[pod] +=1 
                                 
 
@@ -83,10 +83,16 @@ def add_human():
 # create a function to list all humans names and their information in a column format
 account = [
 ['First Name','Last Name','ID Number', 'Email','Password', 'Age', 'Living Pod Number','Notes'],
-['Jaleb Jackson','Jackson', '1234', 'jaleb.jackso.1234@marsmission.com', 'Password123!', '25', 'Pod-001', 'First-time traveler'],
-['Domo Pacific','Pacific', '5678', 'domo.pacific.5678@marsmission.com', 'Password123!', '30', 'Pod-002', 'Experienced astronaut'],
-['Cam Cameron','Cameron', '9012', 'cam.cameron.9012@marsmission.com', 'Password123!', '28', 'Pod-003', 'New recruit'],
-['Jordie Mortie','Mortie', '3456', 'jordie.mortie.3456@marsmission.com', 'Password123!', '35', 'Pod-004', 'Mission commander']]
+['Jaleb ','Jackson', '1234', 'jaleb.jackso.1234@marsmission.com', 'Password123!', '25', 'Pod-001', 'First-time traveler'],
+['Domo ','Pacific', '5678', 'domo.pacific.5678@marsmission.com', 'Password123!', '30', 'Pod-002', 'Experienced astronaut'],
+['Cam ','Cameron', '9012', 'cam.cameron.9012@marsmission.com', 'Password123!', '28', 'Pod-003', 'New recruit'],
+['Jordie ','Mortie', '3456', 'jordie.mortie.3456@marsmission.com', 'Password123!', '35', 'Pod-004', 'Mission commander'],
+['MoJo ' 'JoJo' ,'2967', 'mojo.jojo.2967@marsmission.com', 'Password123!', '24' 'Pod-005', 'Mission Comander'],
+[ 'Lida Bita','Bota Butt','9251','lidabita.bottabutt.9251@marsmission.com,''Password123!','17','Pod-006','Worker',],
+['Chippy Dippy','Mippy','8874','chipydippy.mippy.8874@marsmission.com', 'Password123!', '19','Pod-007','Passenger'],
+['Emerald Greed', '2159', 'emerald.greed.2159@marsmission.com', 'Password123!','20','Pod-008','Passenger'],
+['Golden','Anchor','3393','golden.anchor.3393@marsmission.com','Password123!','18','Pod-001','New Recruit'],
+['Passionate','Fruit','2133','passionate.fruit.2133@marsmission.com','Password123!','21','Pod-001','Worker']]
 
 # Create a function to search for a Human by name and display their information
 def find_by_name():
@@ -130,22 +136,150 @@ def find_by_pod():
 
             print(f"Humans assigned: {count}")
             print(f"Spaces available: {8 - count}")
+# Call function 
 add_human()
     
 
 
 
 # Display administration Population report 
+def admin_pop_report():
+    admin_password = "Mars123!"
+    password = input("Enter Administrator Password: ")
+    if password == admin_password:
+        print()
+        print("="*100)
+        print("Mars Mission Administrator Population Report")
+        print("="*100)
+        print(f"{'ID NUmber':<12}{'First Name':<18}{'Last Name:<18'}{'Email':<40}{'Password':<15}")
+        print("="*100)
 
+        with open("Account.csv", "r", newline="") as file:
+            csv_reader = csv.reader(file)
+            next(csv_reader, None)
+            for info in csv_reader:
+                if len(info)>=8:
+                    print(f"{info[2]:<12}{info[0]:<18}{info[1]:<18}{info[3]:<40}{info[4]:<15}")
+        print("="*100)
+    else:
+        print("Incorrect Administartor Password.Access Denied.")
 
-
+admin_pop_report()
 
 # Delete Function
+def delete_human():
+    id_number = input("Enter the Izd number of the the human you want to delete:").strip()
 
+    humans = []
+    found_match = False
+
+    with open("Account.csv", "r",newline="") as file:
+        csv_reader = csv.reader(file)
+        for info in csv_reader:
+            if len(info) >= 8 and info[2] == id_number:
+                found_match = True
+                print(f"Human found:{info[0]}{info[1]}")
+            else:
+                humans.append(info)
+            
+            if found_match == True:
+                confirm = input("Are you sure you want to delete this human? (y/n): ")
+                if confirm.lower() == "yes" or confirm.strip().lower() == "y":
+                
+                 with open("Account.csv","w", newline="") as file:
+                        csv_writer = csv.writer(file)
+                        csv_writer.writerows(humans)
+                        print("Human Deleted Successfully!")
+            else:
+              print("Deletion cancelled.")
+        else:
+             print("No human Found with that ID number")
+delete_human()
 
 
 
 # Bonus Function 
+def alien_abduction():
+    humans = []
+
+    with open("Account.csv", "r",newline="") as file:
+        csv_reader = csv.reader(file)
+        header = next(csv_reader, None)
+
+        for info in csv_reader:
+           if len(info) >= 8:
+            humans.append(info)
+
+    if len(humans) == 0:
+        print("No humans available for alien abduction.")
+        return
+
+    abducted_human = random.choice(humans)
+
+    abducted_human[7] = abducted_human[7] + "- Abducteed"
+
+    with open("Account.csv", "w", newline="") as file:
+        csv_writer = csv.writer(file)
+
+        if header is not None:
+            csv_writer.writerow(header)
+            csv_writer.writerows(humans)
+
+        print()
+        print("="*60)
+        print("Alien Abduction ALERT!")
+        print("="*60)
+        print(f"Human Abducted:{abducted_human[0]}{abducted_human[1]}")
+        print(f"ID Number: {abducted_human[2]}")
+        print(f"Living Pod: {abducted_human[6]}")
+        print("Status: ABDUCTED")
+        print("="*60)
+
+alien_abduction()
+
+# Display All
+def main_menu():
+    while True:
+        print()
+        print("="*60)
+        print("Human Mission To Mars")
+        print("Account Setup System")
+        print("="*60)
+        print("1. Add Human")
+        print("2. Display All Humans")
+        print("3.Find Human by Last Name")
+        print("4.Find Human by Living Pod")
+        print("5. Adminstratioin Repot")
+        print("6. Delete Human")
+        print("7. Alien Abduction")
+        print("8. Exit ")
+        print("="* 60)
+        choice = input("Enter you choice (1-8): ")
+
+        if choice == "1":
+            add_human()
+       # elif choice == "2":
+        #    display_humans()
+        elif choice == "3":
+            find_by_name()
+        elif choice == "4":
+            find_by_pod()
+        elif choice == "5":
+            admin_pop_report()
+        elif choice == "6":
+            delete_human()
+        elif choice == "7":
+            alien_abduction()
+        elif choice == "8":
+            print("Thank you for using my set up system")
+            break
+        else: 
+            print("Invalid Choice Please enter 1-8.")
+
+main_menu()
+
+
+
 
 
 
