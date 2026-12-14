@@ -280,29 +280,21 @@ def display_humans():
     print()
     print("="*100)
     print("Mars Mission Human Population")
-    print(f"'ID Number':<12}{'First Name':<18}{'Last Name':<18}{'Age':,8}{'Living Pod ':<18}{'Notes':<20}")
+    print(f"{'ID Number':<12}{'First Name':<18}{'Last Name':<18}{'Age':<8}{'Living Pod ':<18}{'Notes':<20}")
     print("="* 100)
 
-count = 0
+    count = 0
 
-with open("Account.csv","r", newline="") as file:
-    csv_reader = csv.reader(file)
-    next(csv_reader,None)
+    with open("Account.csv","r", newline="") as file:
+     csv_reader = csv.reader(file)
+     next(csv_reader,None)
 
-    for info in csv_reader:
-        if len(info) >8:
+     for info in csv_reader:
+         if len(info) >8:
             print(f"{info[2]:<12}{info[0]:<18}{info[1]:<18}{info[5]:<18}{info[6]:<18}{info[7]:<20}")
             count += 1
-print("="*100)
-print(f"Total Humans:{count}")
-
-
-
-
-
-
-
-
+         print("="*100)
+         print(f"Total Humans:{count}")
 
 main_menu()
 
